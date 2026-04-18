@@ -71,6 +71,7 @@ class $modify(MyPlayLayer, PlayLayer) {
 		double percent = normalPercent;
 		if (!useBestPercentage) {
 			if (useAltPercentOnlyOnCompletedLevels && normalPercent > 99) percent = alternativePercentage;
+			else if (!useAltPercentOnlyOnCompletedLevels) percent = alternativePercentage;
 			else percent = normalPercent;
 		}
 		if (percent >= 100.) return;
