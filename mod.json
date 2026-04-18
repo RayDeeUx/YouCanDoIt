@@ -128,7 +128,7 @@
 			"type": "float",
 			"default": 1.00,
 			"min": 0.00,
-			"max": 1.00,
+			"max": 4.00,
 			"enable-if": "enabled"
 		},
 		"scaleToEasingType": {
@@ -203,7 +203,7 @@
 		"moveToX": {
 			"name": "Move to... (X Position) (%)",
 			"type": "int",
-			"default": 50,
+			"default": 65,
 			"min": 0,
 			"max": 100,
 			"enable-if": "enabled"
@@ -211,7 +211,7 @@
 		"moveToY": {
 			"name": "Move to... (Y Position) (%)",
 			"type": "int",
-			"default": 65,
+			"default": 50,
 			"min": 0,
 			"max": 100,
 			"enable-if": "enabled"
@@ -221,7 +221,7 @@
 			"type": "float",
 			"default": 0.75,
 			"min": 0.50,
-			"max": 1.00,
+			"max": 4.00,
 			"enable-if": "enabled"
 		},
 		"colorTo": {
