@@ -69,6 +69,7 @@ public:
 		return action;
 	}
 	static void resetMrJimboree(CCSprite* mrJimBoree) {
+		if (!mrJimBoree) return;
 		const CCSize winSize = CCDirector::get()->getWinSize();
 		const std::string& startingPosition = geode::utils::string::toLower(Mod::get()->getSettingValue<std::string>("startMovingFrom"));
 		if (startingPosition == "top") {
@@ -110,6 +111,7 @@ public:
 	}
 
 	static void animateMrJimboree(CCSprite* mrJimBoree) {
+		if (!mrJimBoree) return;
 		const float moveForDuration = std::clamp<float>(static_cast<float>(Mod::get()->getSettingValue<double>("moveForDuration")), .1f, 10.f);
 		const float returnToDuration = std::clamp<float>(static_cast<float>(Mod::get()->getSettingValue<double>("returnToDuration")), .1f, 10.f);
 
