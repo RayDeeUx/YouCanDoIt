@@ -18,17 +18,18 @@ double alternativePercentage = -1.f;
 class $modify(MyPlayLayer, PlayLayer) {
 	struct Fields {
 		~Fields() {
-			Manager::get()->jimBoreeSprite = nullptr;
+			if (Manager::get()->jimBoreeSprite) Manager::get()->jimBoreeSprite = nullptr;
 		}
 	};
 	void resetLevel() {
 		PlayLayer::resetLevel();
+		if (!m_started) return;
 		alreadyRan = false;
 		CCNode* mrJimBoree = Manager::get()->jimBoreeSprite;
 		if (!mrJimBoree && m_uiLayer) mrJimBoree = m_uiLayer->getChildByID("you-can-do-it"_spr);
 		if (!mrJimBoree) return;
-		mrJimBoree->stopAllActions();
-		Manager::resetMrJimboree(static_cast<CCSprite*>(mrJimBoree));
+		if (mrJimBoree && mrJimBoree->numberOfRunningActions() > 0) mrJimBoree->stopAllActions();
+		if (mrJimBoree) Manager::resetMrJimboree(static_cast<CCSprite*>(mrJimBoree));
 	}
 	bool init(GJGameLevel* level, bool p1, bool p2) {
 		if (!PlayLayer::init(level, p1, p2)) return false;
@@ -89,6 +90,7 @@ class $modify(MyPlayLayer, PlayLayer) {
 		addedMrJimBoree = false;
 		alreadyRan = false;
 		currentlyFormingSequence = false;
+		if (Manager::get()->jimBoreeSprite) Manager::get()->jimBoreeSprite = nullptr;
 	}
 };
 
