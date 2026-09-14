@@ -1,4 +1,6 @@
 # YouCanDoItSaidJim Changelog
+## v1.0.6
+- Minor refactors.
 ## v1.0.5
 - Add even more crashlog safeguards.
 - Fix a bug where the  `Only Use Alternative Percentage to Trigger Jim If Level Completed Before`  toggle was not working.

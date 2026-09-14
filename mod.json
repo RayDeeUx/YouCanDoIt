@@ -1,5 +1,5 @@
 {
-	"geode": "5.4.1",
+	"geode": "5.10.1",
 	"gd": {
 		"win": "2.2081",
 		"mac": "2.2081",
@@ -8,10 +8,10 @@
 	},
 	"id": "raydeeux.mrjimboree",
 	"name": "YouCanDoItSaidJim",
-	"version": "v1.0.5",
+	"version": "v1.0.6",
 	"developers": ["RayDeeUx", "Nwo5"],
 	"description": "you can do it!!! (Shows an image every time you're near your best score.)",
-	"repository": "https://github.com/RayDeeUx/YouCanDoIt",
+	"repository": "https://codeberg.org/RayDeeUx/YouCanDoIt",
 	"settings": {
 		"enabled": {
 			"name": "Enabled",

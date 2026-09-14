@@ -33,14 +33,15 @@ class $modify(MyPlayLayer, PlayLayer) {
 	}
 	bool init(GJGameLevel* level, bool p1, bool p2) {
 		if (!PlayLayer::init(level, p1, p2)) return false;
-		if (!m_uiLayer || !level || level->isPlatformer() || m_isPlatformer) return true;
+		if (!this->m_uiLayer || !level || level->isPlatformer() || m_isPlatformer) return true;
 		if (!Mod::get()->getSettingValue<bool>("enabled")) return true;
 		
 		m_fields.self(); // DO NOT REMOVE THIS.
 
+		std::error_code ec;
 		const std::filesystem::path& imagePath = Manager::get()->imagePath;
 		const std::string& extension = geode::utils::string::pathToString(imagePath.extension());
-		if (!std::filesystem::exists(imagePath) || (extension != ".png" && extension != ".webp" && extension != ".gif")) return true;
+		if (!std::filesystem::exists(imagePath, ec) || (extension != ".png" && extension != ".webp" && extension != ".gif")) return true;
 
 		CCSprite* mrJimBoree = Manager::createSpriteCustom(geode::utils::string::pathToString(imagePath).c_str());
 		if (!mrJimBoree) return true;
@@ -87,11 +88,11 @@ class $modify(MyPlayLayer, PlayLayer) {
 		alreadyRan = true;
 	}
 	void onQuit() {
-		PlayLayer::onQuit();
 		addedMrJimBoree = false;
 		alreadyRan = false;
 		currentlyFormingSequence = false;
 		if (Manager::get()->jimBoreeSprite) Manager::get()->jimBoreeSprite = nullptr;
+		PlayLayer::onQuit();
 	}
 };
 
