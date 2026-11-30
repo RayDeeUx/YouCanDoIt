@@ -5,6 +5,8 @@
 
 using namespace geode::prelude;
 
+#include <asp/fs/std.hpp>
+
 class Manager {
 
 protected:
@@ -158,6 +160,6 @@ public:
 		std::error_code ec;
 		Manager* manager = Manager::get();
 		if (!std::filesystem::exists(manager->sfxPath, ec)) return;
-		manager->system->createSound(geode::utils::string::pathToString(manager->sfxPath).c_str(), FMOD_DEFAULT, nullptr, &manager->sound);
+		manager->system->createSound(asp::fs::Path::fromStdPath(manager->sfxPath).string().c_str(), FMOD_DEFAULT, nullptr, &manager->sound);
 	}
 };

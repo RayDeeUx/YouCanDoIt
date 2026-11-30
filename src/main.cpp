@@ -31,8 +31,8 @@ class $modify(MyPlayLayer, PlayLayer) {
 		if (mrJimBoree && mrJimBoree->numberOfRunningActions() > 0) mrJimBoree->stopAllActions();
 		if (mrJimBoree) Manager::resetMrJimboree(static_cast<CCSprite*>(mrJimBoree));
 	}
-	bool init(GJGameLevel* level, bool p1, bool p2) {
-		if (!PlayLayer::init(level, p1, p2)) return false;
+	bool init(GJGameLevel* level, bool p2) {
+		if (!PlayLayer::init(level, p2)) return false;
 		if (!this->m_uiLayer || !level || level->isPlatformer() || m_isPlatformer) return true;
 		if (!Mod::get()->getSettingValue<bool>("enabled")) return true;
 		
@@ -40,16 +40,16 @@ class $modify(MyPlayLayer, PlayLayer) {
 
 		std::error_code ec;
 		const std::filesystem::path& imagePath = Manager::get()->imagePath;
-		const std::string& extension = geode::utils::string::pathToString(imagePath.extension());
-		if (!std::filesystem::exists(imagePath, ec) || (extension != ".png" && extension != ".webp" && extension != ".gif")) return true;
+		const std::string& extension = std::string(asp::fs::Path::fromStdPath(imagePath).extension().value_or(""));
+		if (!std::filesystem::exists(imagePath, ec) || (extension != "png" && extension != "webp" && extension != "gif")) return true;
 
-		CCSprite* mrJimBoree = Manager::createSpriteCustom(geode::utils::string::pathToString(imagePath).c_str());
+		CCSprite* mrJimBoree = Manager::createSpriteCustom(asp::fs::Path::fromStdPath(imagePath).string().c_str());
 		if (!mrJimBoree) return true;
 
 		mrJimBoree->setID("you-can-do-it"_spr);
 		Manager::get()->jimBoreeSprite = mrJimBoree;
 
-		m_uiLayer->addChild(mrJimBoree);
+		this->m_uiLayer->addChild(mrJimBoree);
 		Manager::resetMrJimboree(mrJimBoree);
 		addedMrJimBoree = true;
 
@@ -103,8 +103,8 @@ $on_mod(Loaded) {
 	useAltPercentOnlyOnCompletedLevels = Mod::get()->getSettingValue<bool>("useAltPercentOnlyOnCompletedLevels");
 	percentageThreshold = std::clamp<double>(Mod::get()->getSettingValue<double>("percentageThreshold"), 0.f, 100.f);
 	alternativePercentage = std::clamp<double>(Mod::get()->getSettingValue<double>("alternativePercentage"), 1.f, 100.f);
-	Manager::get()->sfxPath = Mod::get()->getSettingValue<std::filesystem::path>("sfx");
-	Manager::get()->imagePath = Mod::get()->getSettingValue<std::filesystem::path>("image");
+	Manager::get()->sfxPath = Mod::get()->getSettingValue<asp::fs::Path>("sfx").toStdPath().unwrapOr(std::filesystem::path{});
+	Manager::get()->imagePath = Mod::get()->getSettingValue<asp::fs::Path>("image").toStdPath().unwrapOr(std::filesystem::path{});
 	Mod::get()->setLoggingEnabled(Mod::get()->getSettingValue<bool>("logging"));
 	listenForSettingChanges<bool>("enabled", [](bool newEnabled) {
 		enabled = newEnabled;
@@ -121,11 +121,11 @@ $on_mod(Loaded) {
 	listenForSettingChanges<double>("alternativePercentage", [](double newAlternativePercentage) {
 		alternativePercentage = std::clamp<double>(newAlternativePercentage, 1.f, 100.f);
 	});
-	listenForSettingChanges<std::filesystem::path>("sfx", [](const std::filesystem::path& newSFXPath) {
-		Manager::get()->sfxPath = newSFXPath;
+	listenForSettingChanges<asp::fs::Path>("sfx", [](asp::fs::Path newSFXPath) {
+		Manager::get()->sfxPath = newSFXPath.toStdPath().unwrapOr(std::filesystem::path{});
 	});
-	listenForSettingChanges<std::filesystem::path>("image", [](const std::filesystem::path& newImagePath) {
-		Manager::get()->imagePath = newImagePath;
+	listenForSettingChanges<asp::fs::Path>("image", [](asp::fs::Path newImagePath) {
+		Manager::get()->imagePath = newImagePath.toStdPath().unwrapOr(std::filesystem::path{});
 	});
 	listenForSettingChanges<bool>("logging", [](bool newLogging) {
 		Mod::get()->setLoggingEnabled(newLogging);

@@ -41,7 +41,7 @@ public:
 	}
 	void onPreviewJimButton(CCObject*) {
 		Manager::createSFX();
-		CCSprite* mrJimboree = Manager::createSpriteCustom(geode::utils::string::pathToString(Manager::get()->imagePath).c_str());
+		CCSprite* mrJimboree = Manager::createSpriteCustom(asp::fs::Path::fromStdPath(Manager::get()->imagePath).string().c_str());
 		if (!mrJimboree) return FLAlertLayer::create("Oh No!", "You don't have a valid image file for Jim!\n\nPlease choose a valid image in the mod settings.", "I Understand")->show();
 
 		if (auto oldJimboree = geode::OverlayManager::get()->getChildByID("you-can-do-it"_spr); oldJimboree) {
