@@ -22,9 +22,38 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: because i still want to use the old workflows sometimes
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          from pathlib import Path
+
+          path = Path("CMakeLists.txt")
+          if not path.is_file():
+              sys.exit("CMakeLists.txt not found at repo root")
+
+          text = path.read_text(encoding="utf-8")
+
+          pattern = re.compile(
+              r'if\s*\(\s*"\$\{CMAKE_SYSTEM_NAME\}"\s+STREQUAL\s+"iOS"\s+OR\s+IOS\s*\)'
+              r'.*?'
+              r'endif\s*\(\s*\)'
+              r'[ \t]*\r?\n?',
+              re.DOTALL,
+          )
+
+          newText, n = pattern.subn('', text)
+          if n == 0:
+              sys.exit("if/endif block not found, exiting")
+          path.write_text(newText, encoding="utf-8")
+          PY
+
       - uses: geode-sdk/build-geode-mod-docker@v1
         with:
           target: ${{ matrix.config.target }}
+          build-config: RelWithDebInfo
+          export-debug: true
           upload: true
 
   merge:
